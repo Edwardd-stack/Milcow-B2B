@@ -2,7 +2,7 @@ import { Controller, Get } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ThinkingLevel } from '@google/genai';
 import { Roles } from '../../common/decorators/roles.decorator';
-import { GeminiService } from './gemini.service';
+import { GeminiService, aiErrorReason } from './gemini.service';
 
 @ApiTags('AI')
 @ApiBearerAuth()
@@ -39,5 +39,5 @@ async function measure<T>(fn: () => Promise<T>) {
 function settled<T>(outcome: PromiseSettledResult<T>) {
   return outcome.status === 'fulfilled'
     ? { ok: true, ...outcome.value }
-    : { ok: false, error: outcome.reason instanceof Error ? outcome.reason.message : 'failed' };
+    : { ok: false, error: aiErrorReason(outcome.reason) }; // admin-only: the real Google error
 }

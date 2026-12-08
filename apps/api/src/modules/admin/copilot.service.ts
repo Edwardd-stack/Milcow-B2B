@@ -12,7 +12,7 @@ import {
 import type { AuthMember } from '../../libs/types/auth.type';
 import { koreaToday } from '../../libs/utils/date.util';
 import { AiLogService } from '../ai/ai-log.service';
-import { GeminiService } from '../ai/gemini.service';
+import { GeminiService, aiErrorReason } from '../ai/gemini.service';
 import { AnalyticsService } from './analytics.service';
 
 /**
@@ -132,7 +132,7 @@ export class CopilotService {
       );
       return { answer, tool: checked.call.tool, params: checked.call.params, table };
     } catch (error) {
-      log(undefined, error instanceof Error ? error.message : String(error));
+      log(undefined, aiErrorReason(error));
       throw error;
     }
   }

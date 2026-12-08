@@ -180,11 +180,24 @@ export class GeminiService {
 
   private toUnavailable(operation: string, error: unknown): ServiceUnavailableException {
     if (error instanceof ServiceUnavailableException) return error;
-    this.logger.error(
-      `Gemini ${operation} failed: ${error instanceof Error ? error.message : String(error)}`,
-    );
-    return new ServiceUnavailableException('AI service is temporarily unavailable');
+    this.logger.error(`Gemini ${operation} failed: ${aiErrorReason(error)}`);
+    // The user sees a generic message; the real Google error travels in `cause`
+    // so admin tools (GET /ai/status) and ai_logs can show why it failed.
+    return new ServiceUnavailableException('AI service is temporarily unavailable', {
+      cause: error,
+    });
   }
+}
+
+/**
+ * The real reason behind an AI failure (Google's message, e.g. "API key not valid"),
+ * unwrapped from our generic 503. Only for logs and admin screens — never for public answers.
+ */
+export function aiErrorReason(error: unknown): string {
+  const cause = (error as { cause?: unknown } | null)?.cause;
+  const root = cause ?? error;
+  const text = root instanceof Error ? root.message : String(root);
+  return text.length > 500 ? `${text.slice(0, 500)}…` : text;
 }
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, ms)));
