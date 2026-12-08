@@ -11,7 +11,7 @@ import { toLocalizedText } from '../../../libs/utils/convert.util';
 import { koreaToday, monthlyDates } from '../../../libs/utils/date.util';
 import { CONTRACT_MAX_MONTHS } from '../../contract/contract.constants';
 import { AiLogService } from '../ai-log.service';
-import { GeminiService } from '../gemini.service';
+import { GeminiService, aiErrorReason } from '../gemini.service';
 import { contractAssistantInstruction } from './contract-assistant.constants';
 import { contractDraftSchema, type ContractDraftModelOutput } from './contract-draft.schema';
 import type { ContractDraftRequestDto } from './dto/contract-draft-request.dto';
@@ -245,5 +245,5 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 function errorMessage(error: unknown): string | undefined {
   if (error === undefined) return undefined;
-  return error instanceof Error ? error.message : 'Unknown error';
+  return aiErrorReason(error);
 }

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { ChatResponse } from '@milcow/shared';
 import { AiLogService } from '../ai-log.service';
-import { GeminiService } from '../gemini.service';
+import { GeminiService, aiErrorReason } from '../gemini.service';
 import { KnowledgeService, type RetrievedChunk } from '../knowledge/knowledge.service';
 import {
   CHAT_MIN_SIMILARITY,
@@ -64,7 +64,7 @@ export class ChatService {
         })),
       };
     } catch (error) {
-      await log(undefined, error instanceof Error ? error.message : String(error));
+      await log(undefined, aiErrorReason(error));
       throw error;
     }
   }
