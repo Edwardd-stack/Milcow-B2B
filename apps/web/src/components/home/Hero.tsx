@@ -29,7 +29,7 @@ export function Hero() {
     >
       {/* Two stacks pushed to opposite edges: visual hugs the left, text hugs the right.
           Sizes are relative (%, vw, clamp) so everything shrinks smoothly on 16" and smaller screens. */}
-      <Container className="grid gap-14 pt-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-[90px] xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:pt-6 xl:pt-12">
+      <Container className="grid gap-4 pt-8 sm:gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-[90px] xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:pt-6 xl:pt-12">
         {/* From 1280px up: the visual is also capped by the screen HEIGHT, so the hero ends
             above the bottom of the first screen and the next section peeks in */}
         {/* Visual — positions measured from the template (% of a square frame):
@@ -75,7 +75,7 @@ export function Hero() {
 
         {/* Text */}
         <div>
-          <p className={`mb-4 mt-22 font-semibold tracking-[0.2em] uppercase ${eyebrowText}`}>
+          <p className={`mb-4 lg:mt-22 font-semibold tracking-[0.2em] uppercase ${eyebrowText}`}>
             {t('eyebrow')}
           </p>
           {/* Template typography: 60px / 120px, weight 800, uppercase, letter-spacing 0.8px */}
