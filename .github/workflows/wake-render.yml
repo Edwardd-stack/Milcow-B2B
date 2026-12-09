@@ -27,5 +27,5 @@ jobs:
       - name: Open the API in headless Chrome until it answers
         working-directory: .github/scripts
         env:
-          WAKE_URL: https://milcow-api.onrender.com/api/v1/health/live
+          WAKE_URL: https://milcow-api-us.onrender.com/api/v1/health/live
         run: CHROME_PATH="$(which google-chrome)" node wake-render.mjs
