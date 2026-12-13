@@ -907,12 +907,12 @@
     "save": "Saqlash",
     "saving": "Saqlanmoqda…",
     "errors": {
-      "demo": "Demo akkaunt faqat demo ma'lumotlarni o'zgartira oladi. (Haqiqiy mijozlar va katalog himoyalangan.)",
+      "demo": "Demo akkaunt faqat demo ma'lumotlarni o'zgartira oladi. (Namuna mijozlar va katalog himoyalangan.)",
       "generic": "Xatolik yuz berdi. Birozdan so'ng qayta urinib ko'ring."
     },
     "demoBanner": {
       "title": "Demo rejim",
-      "text": "Haqiqiy mijozlarning email va telefoni yashirilgan, o'zgarishlar faqat demo ma'lumotlarga tegadi. Har kuni ertalab tiklanadi."
+      "text": "Namuna mijozlarning email va telefoni yashirilgan, o'zgarishlar faqat demo ma'lumotlarga tegadi. Har kuni ertalab tiklanadi."
     },
     "nav": {
       "dashboard": "Boshqaruv paneli",

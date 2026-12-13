@@ -907,12 +907,12 @@
     "save": "Save",
     "saving": "Saving…",
     "errors": {
-      "demo": "Demo accounts can only change demo data. (Real customers and the catalog are protected.)",
+      "demo": "Demo accounts can only change demo data. (Sample customers and the catalog are protected.)",
       "generic": "Something went wrong. Please try again."
     },
     "demoBanner": {
       "title": "Demo mode",
-      "text": "Real customers' e-mails and phone numbers are masked, and changes apply only to demo data. Everything resets every morning."
+      "text": "Sample customers' e-mails and phone numbers are masked, and changes apply only to demo data. Everything resets every morning."
     },
     "nav": {
       "dashboard": "Dashboard",
