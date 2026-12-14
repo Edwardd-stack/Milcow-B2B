@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import 'dotenv/config'; // Prisma 7 does not read .env by itself
 import { defineConfig, env } from 'prisma/config';
 
@@ -9,6 +10,6 @@ export default defineConfig({
     seed: 'tsx prisma/seed/index.ts', // run with: prisma db seed
   },
   datasource: {
-    url: env('DATABASE_URL'),
+    url: process.env.DIRECT_URL ?? env('DATABASE_URL'),
   },
 });
